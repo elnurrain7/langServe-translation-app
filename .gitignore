@@ -1,0 +1,13 @@
+# Virtual environment
+translator/
+
+# Environment variables and secrets
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
