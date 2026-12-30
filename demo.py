@@ -4,24 +4,30 @@ import uvicorn
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
-from dotenv import load_dotenv, find_dotenv
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from langserve import add_routes
 
+# Load environment variables
+load_dotenv()
 
 # Load environment variables
-_ = load_dotenv(find_dotenv(), override=True)
+# _ = load_dotenv(find_dotenv(), override=True)
 
-openai_api_key = os.environ["OPENAI_API_KEY"]
-print("Environment file:", find_dotenv())
-print("API key loaded:", bool(os.environ.get("OPENAI_API_KEY")))
-print("Key prefix:", os.environ["OPENAI_API_KEY"][:15])
-
+# openai_api_key = os.environ["OPENAI_API_KEY"]
+# print("Environment file:", find_dotenv())
+print("API key loaded:", bool(os.environ.get("GOOGLE_API_KEY")))
 
 # Initialize the language model
-llm = ChatOpenAI(model="gpt-4o-mini")
+# llm = ChatOpenAI(model="gpt-4o")
+
+# Initialize the Gemini language model
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.8-flash"
+)
 
 
 # Initialize output parser
@@ -29,7 +35,14 @@ parser = StrOutputParser()
 
 
 # Define system prompt
-system_template = "Translate the following into {language}:"
+# system_template = "Translate the following into {language}:"
+system_template = """
+You are a professional translation assistant.
+Translate the user's text into {language}.
+Return only the translated text.
+Do not provide explanations, alternatives, notes or additional commentary.
+Preserve the original meaning and tone.
+"""
 
 
 # Create chat prompt template
