@@ -14,7 +14,7 @@ The LangServe Playground allows users to provide text and specify their desired 
 
 ### Translation Output
 
-The application processes the input using an OpenAI language model and returns the translated text.
+The application processes the input using an OpenAI/GoogleAI language model and returns the translated text.
 
 ![Translation Output](screenshots/playground-output-french.png)
 
